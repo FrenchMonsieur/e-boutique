@@ -1,0 +1,630 @@
+/* =============================================================
+   SICK SAD WORLD — e-boutique CSS
+   Thème : émission TV de choc, tabloïd horrifique, spirale verte
+   Fonts : Boogaloo (titres) + Special Elite (body machine à écrire)
+============================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Boogaloo&family=Special+Elite&display=swap');
+
+/* =============================================================
+   VARIABLES
+============================================================= */
+
+:root {
+    --vert-acide:     #c6db2f;
+    --vert-moyen:     #8aaa18;
+    --vert-sombre:    #3a5205;
+    --noir:           #0d0d0d;
+    --rouge-sang:     #e01008;
+    --rouge-hover:    #ff2a1a;
+    --jaune-tv:       #f0e840;
+    --beige-sale:     #ede4a8;
+    --blanc-sale:     #f5f0d5;
+    --violet-delave:  #7b6fa0;
+    --ombre-hard:     6px 6px 0 var(--noir);
+    --ombre-large:    10px 10px 0 var(--noir);
+}
+
+/* =============================================================
+   RESET
+============================================================= */
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =============================================================
+   BODY — fond spirale concentrique + scanlines
+============================================================= */
+
+body {
+    /* spirales toriques, comme le motif du logo */
+    background-color: #080f01;
+    background-image:
+        repeating-radial-gradient(
+            circle at 50% 50%,
+            transparent         0px,
+            transparent         36px,
+            rgba(198,219,47,.09) 36px,
+            rgba(198,219,47,.09) 39px,
+            transparent         39px,
+            transparent         75px,
+            rgba(198,219,47,.06) 75px,
+            rgba(198,219,47,.06) 78px
+        ),
+        radial-gradient(
+            circle at 50% 50%,
+            #c6db2f  0%,
+            #8aaa18 14%,
+            #4f7008 28%,
+            #253a03 46%,
+            #0e1901 65%,
+            #040801 100%
+        );
+    background-attachment: fixed;
+    font-family: 'Special Elite', 'Courier New', monospace;
+    color: var(--noir);
+    min-height: 100vh;
+    line-height: 1.55;
+    padding: 20px;
+}
+
+/* scanlines globales — effet CRT subtil */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+        180deg,
+        transparent             0px,
+        transparent             6px,
+        rgba(0, 0, 0, 0.04)     6px,
+        rgba(0, 0, 0, 0.04)     7px
+    );
+    pointer-events: none;
+    z-index: 9998;
+}
+
+/* =============================================================
+   TYPOGRAPHIE DE BASE
+============================================================= */
+
+h1, h2, h3, h4 {
+    font-family: 'Boogaloo', 'Impact', sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 1;
+}
+
+h2 {
+    font-size: 2.4rem;
+    color: var(--rouge-sang);
+    text-shadow:
+        3px  3px 0 var(--noir),
+        6px  6px 0 rgba(0,0,0,.35);
+    margin-bottom: 22px;
+    animation: pulse-titre 4s ease-in-out infinite;
+}
+
+h3 {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+    color: var(--noir);
+}
+
+p {
+    margin-bottom: 10px;
+    font-size: 0.93rem;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* =============================================================
+   MAIN — conteneur principal (grille pour show.php)
+============================================================= */
+
+main {
+    max-width: 1200px;
+    margin: 0 auto 28px auto;
+    padding: 26px 22px;
+    background: var(--beige-sale);
+    border: 5px solid var(--noir);
+    box-shadow: var(--ombre-large);
+
+    /* grid qui servira dans show.php et cart.php */
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+/* tout ce qui n'est pas un <article> prend toute la largeur */
+main > *:not(article) {
+    grid-column: 1 / -1;
+}
+
+/* =============================================================
+   HEADER
+============================================================= */
+
+.site-header {
+    max-width: 1200px;
+    margin: 0 auto 24px auto;
+    padding: 20px;
+    background:
+        linear-gradient(160deg, #6e8c10 0%, #a8c420 45%, #c6db2f 100%);
+    border: 6px solid var(--noir);
+    box-shadow: var(--ombre-large);
+    position: relative;
+    overflow: hidden;
+}
+
+/* scanlines header */
+.site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        180deg,
+        rgba(255,255,255,0)    0px,
+        rgba(255,255,255,0)    5px,
+        rgba(0,0,0,.07)        6px,
+        rgba(0,0,0,.07)        7px
+    );
+    pointer-events: none;
+    z-index: 1;
+}
+
+.site-header > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* =============================================================
+   BRANDING
+============================================================= */
+
+.branding {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.site-logo {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border: 5px solid var(--noir);
+    box-shadow: 7px 7px 0 var(--noir);
+    flex-shrink: 0;
+}
+
+.branding-text h1 {
+    font-size: clamp(2.6rem, 6vw, 5rem);
+    color: var(--rouge-sang);
+    text-shadow:
+        3px  3px 0 var(--noir),
+        7px  7px 0 rgba(0,0,0,.3);
+    margin-bottom: 10px;
+    letter-spacing: 3px;
+}
+
+.tagline {
+    display: inline-block;
+    padding: 5px 12px;
+    background: var(--noir);
+    color: var(--vert-acide);
+    font-family: 'Special Elite', monospace;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border: 2px solid var(--vert-acide);
+}
+
+/* =============================================================
+   NAVIGATION
+============================================================= */
+
+.main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.main-nav a {
+    display: inline-block;
+    padding: 8px 16px;
+    background: var(--rouge-sang);
+    color: var(--jaune-tv);
+    text-decoration: none;
+    font-family: 'Boogaloo', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 3px solid var(--noir);
+    box-shadow: 4px 4px 0 var(--noir);
+    transition: transform .1s, box-shadow .1s, background .1s;
+}
+
+.main-nav a:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--noir);
+    background: var(--rouge-hover);
+}
+
+.main-nav a:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--noir);
+}
+
+/* =============================================================
+   INFO SESSION
+============================================================= */
+
+.session-info {
+    display: inline-block;
+    padding: 6px 12px;
+    background: var(--noir);
+    color: var(--vert-acide);
+    border: 2px solid var(--vert-acide);
+    font-family: 'Special Elite', monospace;
+    font-size: 0.82rem;
+    box-shadow: 3px 3px 0 var(--vert-sombre);
+}
+
+/* =============================================================
+   CARTES ARTICLES — show.php & cart.php
+============================================================= */
+
+article {
+    background: var(--blanc-sale);
+    border: 4px solid var(--noir);
+    box-shadow: var(--ombre-hard);
+    padding: 16px;
+    position: relative;
+    transition: transform .12s, box-shadow .12s;
+    overflow: hidden;
+}
+
+/* légère inclinaison aléatoire — effet mal imprimé */
+article:nth-child(odd)  { transform: rotate(-0.5deg); }
+article:nth-child(even) { transform: rotate( 0.4deg); }
+
+article:hover {
+    transform: translate(-3px, -3px) rotate(0deg) !important;
+    box-shadow: 9px 9px 0 var(--noir);
+    z-index: 2;
+}
+
+/* badge "EN VENTE" collé en haut à droite */
+article::before {
+    content: "★ EN VENTE ★";
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: var(--rouge-sang);
+    color: var(--jaune-tv);
+    font-family: 'Boogaloo', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 1.5px;
+    padding: 3px 8px;
+    border-left: 2px solid var(--noir);
+    border-bottom: 2px solid var(--noir);
+}
+
+article h3 {
+    font-size: 1.1rem;
+    border-bottom: 2px solid var(--noir);
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+}
+
+article p {
+    font-size: 0.88rem;
+    margin-bottom: 5px;
+}
+
+article img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    border: 3px solid var(--noir);
+    margin-bottom: 12px;
+    filter: contrast(1.06) saturate(0.88);
+}
+
+/* séparateur méta (date, prix, stock) */
+article p.meta {
+    font-size: 0.78rem;
+    color: #555;
+    font-style: italic;
+}
+
+/* formulaire dans chaque article (bouton détail / supprimer) */
+article form {
+    margin-top: 12px;
+}
+
+/* =============================================================
+   BOUTONS
+============================================================= */
+
+button {
+    padding: 9px 18px;
+    background: var(--rouge-sang);
+    color: var(--jaune-tv);
+    border: 3px solid var(--noir);
+    font-family: 'Boogaloo', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--noir);
+    transition: transform .1s, box-shadow .1s, background .1s;
+}
+
+button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--noir);
+    background: var(--rouge-hover);
+}
+
+button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--noir);
+}
+
+/* boutons de tri — look inversé */
+button[value="sort_new"],
+button[value="sort_old"] {
+    background: var(--noir);
+    color: var(--vert-acide);
+    border-color: var(--vert-acide);
+    font-size: 0.88rem;
+    padding: 7px 14px;
+    box-shadow: 3px 3px 0 var(--vert-sombre);
+}
+
+button[value="sort_new"]:hover,
+button[value="sort_old"]:hover {
+    background: #1c1c1c;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--vert-sombre);
+}
+
+/* =============================================================
+   FORMULAIRE DE TRI (show.php — main > form)
+============================================================= */
+
+main > form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 0 16px 0;
+    border-bottom: 3px dashed var(--vert-sombre);
+}
+
+main > form > div {
+    margin: 0;
+}
+
+/* =============================================================
+   INPUTS / TEXTAREA / SELECT
+============================================================= */
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 3px solid var(--noir);
+    background: #f8f3de;
+    color: var(--noir);
+    font-family: 'Special Elite', monospace;
+    font-size: 0.93rem;
+    box-shadow: inset 2px 2px 0 rgba(0,0,0,.08);
+    transition: background .15s, border-color .15s;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    background: #fffce0;
+    border-color: var(--rouge-sang);
+    box-shadow: inset 2px 2px 0 rgba(0,0,0,.08), 0 0 0 2px var(--rouge-sang);
+}
+
+label {
+    display: inline-block;
+    margin-bottom: 6px;
+    font-family: 'Boogaloo', sans-serif;
+    font-size: 0.98rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+/* =============================================================
+   BLOCS DE CHAMPS dans add.php / login.php / sign_in.php
+============================================================= */
+
+main > form > div,
+main > div,
+main div {
+    margin-bottom: 18px;
+}
+
+/* =============================================================
+   PRIX TOTAL DU PANIER (cart.php — dernier <p> dans main)
+============================================================= */
+
+main > p {
+    grid-column: 1 / -1;
+    font-family: 'Boogaloo', sans-serif;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 14px 20px;
+    background: var(--noir);
+    color: var(--vert-acide);
+    border: 3px solid var(--vert-acide);
+    box-shadow: 5px 5px 0 var(--vert-sombre);
+    text-align: right;
+}
+
+/* =============================================================
+   PAGE DÉTAIL — l'article occupe toute la largeur
+============================================================= */
+
+main > article:only-of-type {
+    grid-column: 1 / -1;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+main > article:only-of-type img {
+    height: 320px;
+}
+
+main > article:only-of-type::before {
+    content: "★ FICHE PRODUIT ★";
+}
+
+/* =============================================================
+   MESSAGES ERREUR / VIDE
+============================================================= */
+
+.error-message {
+    padding: 14px 18px;
+    background: #ffe0dc;
+    border: 4px solid var(--rouge-sang);
+    color: #5b0c05;
+    font-family: 'Special Elite', monospace;
+    box-shadow: 5px 5px 0 var(--rouge-sang);
+    position: relative;
+}
+
+.error-message::before {
+    content: "⚠ ALERTE ⚠";
+    display: block;
+    font-family: 'Boogaloo', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 3px;
+    color: var(--rouge-sang);
+    margin-bottom: 5px;
+}
+
+.empty-message {
+    padding: 22px;
+    background: #e2dab8;
+    border: 4px solid var(--noir);
+    font-family: 'Special Elite', monospace;
+    box-shadow: 5px 5px 0 var(--noir);
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+/* =============================================================
+   FOOTER
+============================================================= */
+
+footer {
+    max-width: 1200px;
+    margin: 0 auto 20px auto;
+    padding: 14px 20px;
+    background: var(--noir);
+    color: var(--vert-acide);
+    border: 4px solid var(--vert-acide);
+    text-align: center;
+    font-family: 'Special Elite', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    box-shadow: 6px 6px 0 var(--vert-sombre);
+    animation: static-footer 8s steps(1) infinite;
+}
+
+/* =============================================================
+   ANIMATIONS
+============================================================= */
+
+/* titre principal qui pulse légèrement — comme un néon instable */
+@keyframes pulse-titre {
+    0%,  100% { opacity: 1;    text-shadow: 3px 3px 0 var(--noir), 6px 6px 0 rgba(0,0,0,.35); }
+    48%        { opacity: 0.88; text-shadow: 3px 3px 0 var(--noir), 6px 6px 0 rgba(0,0,0,.35); }
+    50%        { opacity: 1;    text-shadow: 3px 3px 0 var(--noir), 8px 8px 0 rgba(0,0,0,.2), 0 0 12px rgba(224,16,8,.4); }
+    52%        { opacity: 0.88; }
+}
+
+/* footer qui saute légèrement comme une mauvaise réception TV */
+@keyframes static-footer {
+    0%   { letter-spacing: 3px; }
+    94%  { letter-spacing: 3px; }
+    95%  { letter-spacing: 4px; color: #d0f040; }
+    96%  { letter-spacing: 2px; color: var(--vert-acide); }
+    100% { letter-spacing: 3px; }
+}
+
+/* =============================================================
+   RESPONSIVE
+============================================================= */
+
+@media (max-width: 900px) {
+    main {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 18px;
+    }
+}
+
+@media (max-width: 640px) {
+    body { padding: 12px; }
+
+    main {
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        padding: 16px 14px;
+    }
+
+    .site-header,
+    main,
+    footer {
+        box-shadow: 7px 7px 0 var(--noir);
+    }
+
+    .site-logo { width: 90px; height: 90px; }
+
+    .branding-text h1 { font-size: 2.1rem; }
+
+    h2 { font-size: 1.8rem; }
+
+    main > article:only-of-type img { height: 220px; }
+}
+
+@media (max-width: 420px) {
+    main { grid-template-columns: 1fr; }
+
+    .main-nav a,
+    button {
+        width: 100%;
+        text-align: center;
+    }
+
+    main > form {
+        flex-direction: column;
+    }
+}
